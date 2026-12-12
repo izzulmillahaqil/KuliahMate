@@ -1,6 +1,14 @@
 export function validate(schema) {
+  return validateRequestPart(schema, 'body');
+}
+
+export function validateParams(schema) {
+  return validateRequestPart(schema, 'params');
+}
+
+function validateRequestPart(schema, requestPart) {
   return (req, res, next) => {
-    const result = schema.safeParse(req.body);
+    const result = schema.safeParse(req[requestPart]);
     if (!result.success) {
       const fields = {};
       for (const issue of result.error.issues) {
@@ -12,7 +20,8 @@ export function validate(schema) {
         error: { message: 'Periksa kembali data yang Anda masukkan.', fields },
       });
     }
-    req.validatedBody = result.data;
+    if (requestPart === 'body') req.validatedBody = result.data;
+    else req.validatedParams = result.data;
     next();
   };
 }

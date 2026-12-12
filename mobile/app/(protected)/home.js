@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 import { useAuth } from '../../src/auth/AuthProvider';
 import { getApiError } from '../../src/auth/form-validation';
+import { AppButton } from '../../src/components/AppButton';
 
 export default function HomeScreen() {
   const { user, logout } = useAuth();
@@ -28,6 +29,8 @@ export default function HomeScreen() {
         <Text className="mb-2 text-2xl font-bold text-ink-900">Halo, {user?.fullName}</Text>
         <Text className="mb-7 text-base text-ink-600">Kamu sudah masuk ke KuliahMate.</Text>
         {error ? <Text accessibilityRole="alert" className="mb-4 text-sm text-red-700">{error}</Text> : null}
+        <AppButton label="Kelola semester" onPress={() => router.push('/semesters')} />
+        <View className="h-3" />
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled: submitting }}

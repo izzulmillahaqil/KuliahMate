@@ -6,6 +6,12 @@ Skema mencakup `users`, `semesters`, `courses`, `class_schedules`, `tasks`, `not
 
 Jika database sudah dibuat sebelum Milestone 4, jalankan ulang file schema agar tabel `auth_sessions` dibuat. Pernyataan `CREATE TABLE IF NOT EXISTS` mempertahankan tabel dan data yang sudah ada.
 
+Untuk database yang sudah memiliki tabel `semesters`, jalankan migrasi [005_semester_form_fields.sql](migrations/005_semester_form_fields.sql) agar `academic_year` dan `term` menjadi opsional. Kedua kolom tetap tersedia untuk pengembangan berikutnya, tetapi API Milestone 5 hanya meminta nama, tanggal mulai/akhir, dan status aktif.
+
+```powershell
+Get-Content -Raw database/migrations/005_semester_form_fields.sql | mysql -u root -p
+```
+
 ## Membuat database lokal
 
 Jalankan MySQL 8, lalu masuk dengan akun administrator lokal:

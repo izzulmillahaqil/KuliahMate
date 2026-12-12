@@ -24,4 +24,4 @@ Untuk Android, jalankan `npm run android` dari `mobile/` dengan emulator atau pe
 2. Salin `mobile/.env.example` ke `mobile/.env` jika menyiapkan URL API frontend.
 3. Ganti nilai contoh sesuai lingkungan lokal. Jangan commit file `.env`.
 
-Backend menyediakan health check di `GET /api/v1/health`. Endpoint dan modul bisnis akan ditambahkan pada milestone yang sesuai.
+Backend menyediakan health check di `GET /api/v1/health`, autentikasi di `/api/v1/auth`, dan manajemen semester di `/api/v1/semesters`. Modul bisnis berikutnya ditambahkan pada milestone yang sesuai.

@@ -28,3 +28,5 @@ Setelah MySQL berjalan dan database dibuat, validasi koneksinya dengan `npm run 
 Endpoint autentikasi tersedia di `/api/v1/auth/register`, `/api/v1/auth/login`, `/api/v1/auth/me`, dan `/api/v1/auth/logout`. Jalankan `npm test` untuk menguji alur register, login, sesi, validasi, logout, dan pembatasan login memakai repository database tiruan.
 
 Jalankan ulang `database/schema.sql` setelah mengambil perubahan Milestone 4 agar tabel `auth_sessions` tersedia. JWT berlaku selama tujuh hari; logout mencabut sesi pada database.
+
+Manajemen semester tersedia pada `/api/v1/semesters` melalui `GET`, `POST`, `GET /:id`, `PUT /:id`, `DELETE /:id`, dan `PATCH /:id/activate`. Semua query menggunakan `user_id` dari sesi. Semester yang masih memiliki mata kuliah tidak dapat dihapus. Pada database lama, jalankan migrasi `database/migrations/005_semester_form_fields.sql` sebelum menggunakan API ini.

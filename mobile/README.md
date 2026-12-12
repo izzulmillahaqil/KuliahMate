@@ -6,6 +6,8 @@ Token Android disimpan melalui Expo SecureStore. Web menggunakan cookie sesi `Ht
 
 Status sesi dipulihkan saat aplikasi dibuka. Rute `/home` dilindungi; pengguna tanpa sesi diarahkan ke `/login`. Dari halaman utama pengguna dapat keluar dan mencabut sesi server.
 
+Pilih **Kelola semester** untuk melihat, menambah, mengubah, mengaktifkan, atau menghapus semester. Semester yang masih memiliki mata kuliah tidak dapat dihapus.
+
 ## Menjalankan aplikasi
 
 ```powershell
