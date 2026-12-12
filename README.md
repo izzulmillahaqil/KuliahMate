@@ -34,4 +34,4 @@ Salin `.env.example` yang relevan menjadi `.env` lokal dan isi nilainya untuk li
 
 ## Status
 
-Milestone 1: struktur proyek dan dokumentasi awal. Implementasi fitur belum dimulai.
+Milestone 6: autentikasi, manajemen semester, dan manajemen mata kuliah tersedia. Mata kuliah hanya dapat ditempatkan pada semester milik pengguna; kode (jika diisi) unik dalam semester tersebut dan SKS bernilai 1–30.

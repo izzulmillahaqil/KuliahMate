@@ -30,3 +30,5 @@ Endpoint autentikasi tersedia di `/api/v1/auth/register`, `/api/v1/auth/login`, 
 Jalankan ulang `database/schema.sql` setelah mengambil perubahan Milestone 4 agar tabel `auth_sessions` tersedia. JWT berlaku selama tujuh hari; logout mencabut sesi pada database.
 
 Manajemen semester tersedia pada `/api/v1/semesters` melalui `GET`, `POST`, `GET /:id`, `PUT /:id`, `DELETE /:id`, dan `PATCH /:id/activate`. Semua query menggunakan `user_id` dari sesi. Semester yang masih memiliki mata kuliah tidak dapat dihapus. Pada database lama, jalankan migrasi `database/migrations/005_semester_form_fields.sql` sebelum menggunakan API ini.
+
+Manajemen mata kuliah tersedia pada `/api/v1/courses` melalui `GET`, `POST`, `GET /:id`, `PUT /:id`, dan `DELETE /:id`. API hanya menerima semester milik pengguna yang sedang masuk. Kode mata kuliah unik per pengguna dan semester; SKS berupa bilangan bulat 1–30. Penghapusan mata kuliah mengikuti aturan foreign key schema dan ikut menghapus jadwal, tugas, catatan, serta sesi belajar yang merujuk kepadanya. Jalankan `npm test` untuk pengujian CRUD, validasi, duplikasi, dan isolasi pengguna.

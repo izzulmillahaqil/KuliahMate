@@ -31,6 +31,8 @@ export default function HomeScreen() {
         {error ? <Text accessibilityRole="alert" className="mb-4 text-sm text-red-700">{error}</Text> : null}
         <AppButton label="Kelola semester" onPress={() => router.push('/semesters')} />
         <View className="h-3" />
+        <AppButton label="Kelola mata kuliah" variant="secondary" onPress={() => router.push('/courses')} />
+        <View className="h-3" />
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled: submitting }}

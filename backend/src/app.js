@@ -9,11 +9,18 @@ import { createAuthRouter } from './modules/auth/auth.routes.js';
 import healthRoutes from './modules/health/health.routes.js';
 import { createSemesterService } from './modules/semesters/semester.service.js';
 import { createSemesterRouter } from './modules/semesters/semester.routes.js';
+import { createCourseService } from './modules/courses/course.service.js';
+import { createCourseRouter } from './modules/courses/course.routes.js';
 
 const defaultAuthService = createAuthService();
 const defaultSemesterService = createSemesterService();
+const defaultCourseService = createCourseService();
 
-export function createApp({ authService = defaultAuthService, semesterService = defaultSemesterService } = {}) {
+export function createApp({
+  authService = defaultAuthService,
+  semesterService = defaultSemesterService,
+  courseService = defaultCourseService,
+} = {}) {
   const app = express();
 
   app.disable('x-powered-by');
@@ -34,6 +41,7 @@ export function createApp({ authService = defaultAuthService, semesterService = 
     next();
   }, createAuthRouter(authService));
   app.use(`${env.apiPrefix}/semesters`, createSemesterRouter(semesterService, authService));
+  app.use(`${env.apiPrefix}/courses`, createCourseRouter(courseService, authService));
   app.use(notFoundHandler);
   app.use(errorHandler);
 

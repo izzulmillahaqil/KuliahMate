@@ -8,6 +8,8 @@ Status sesi dipulihkan saat aplikasi dibuka. Rute `/home` dilindungi; pengguna t
 
 Pilih **Kelola semester** untuk melihat, menambah, mengubah, mengaktifkan, atau menghapus semester. Semester yang masih memiliki mata kuliah tidak dapat dihapus.
 
+Pilih **Kelola mata kuliah** untuk melihat kartu mata kuliah, membuka detail, menambah, mengubah, atau menghapus mata kuliah. Penghapusan meminta konfirmasi dan menjelaskan bahwa data akademik yang terkait juga akan terhapus.
+
 ## Menjalankan aplikasi
 
 ```powershell
