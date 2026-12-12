@@ -107,6 +107,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   course_id BIGINT UNSIGNED NULL,
   title VARCHAR(180) NOT NULL,
   description TEXT NULL,
+  task_type ENUM('tugas', 'ujian', 'proyek', 'kuis', 'lainnya') NOT NULL DEFAULT 'tugas',
   due_at DATETIME(3) NULL,
   priority ENUM('rendah', 'sedang', 'tinggi') NOT NULL DEFAULT 'sedang',
   status ENUM('belum', 'dikerjakan', 'selesai') NOT NULL DEFAULT 'belum',
@@ -120,6 +121,8 @@ CREATE TABLE IF NOT EXISTS tasks (
   CONSTRAINT fk_tasks_course_owner FOREIGN KEY (course_id, user_id)
     REFERENCES courses (course_id, user_id) ON DELETE CASCADE ON UPDATE CASCADE,
   KEY idx_tasks_user_status_due (user_id, status, due_at),
+  KEY idx_tasks_user_type_due (user_id, task_type, due_at),
+  KEY idx_tasks_user_priority_due (user_id, priority, due_at),
   KEY idx_tasks_course_due (course_id, due_at),
   KEY idx_tasks_user_created (user_id, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

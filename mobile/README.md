@@ -12,6 +12,8 @@ Pilih **Kelola mata kuliah** untuk melihat kartu mata kuliah, membuka detail, me
 
 Pilih **Jadwal kuliah** untuk melihat agenda harian dan susunan jadwal mingguan. Kartu jadwal menggunakan warna mata kuliah, dan formulirnya menyediakan pilihan hari Indonesia, waktu, mata kuliah, serta ruang kelas.
 
+Pilih **Tugas & ujian** untuk menambah dan mengelola tugas, ujian, proyek, kuis, atau item lainnya. Daftar dapat difilter berdasarkan status, jenis, prioritas, dan mata kuliah, serta diurutkan menurut tenggat. Tenggat mendesak dan terlambat diberi penanda.
+
 ## Menjalankan aplikasi
 
 ```powershell

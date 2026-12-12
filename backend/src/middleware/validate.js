@@ -6,6 +6,10 @@ export function validateParams(schema) {
   return validateRequestPart(schema, 'params');
 }
 
+export function validateQuery(schema) {
+  return validateRequestPart(schema, 'query');
+}
+
 function validateRequestPart(schema, requestPart) {
   return (req, res, next) => {
     const result = schema.safeParse(req[requestPart]);
@@ -21,7 +25,8 @@ function validateRequestPart(schema, requestPart) {
       });
     }
     if (requestPart === 'body') req.validatedBody = result.data;
-    else req.validatedParams = result.data;
+    else if (requestPart === 'params') req.validatedParams = result.data;
+    else req.validatedQuery = result.data;
     next();
   };
 }

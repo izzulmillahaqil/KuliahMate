@@ -8,8 +8,11 @@ Jika database sudah dibuat sebelum Milestone 4, jalankan ulang file schema agar 
 
 Untuk database yang sudah memiliki tabel `semesters`, jalankan migrasi [005_semester_form_fields.sql](migrations/005_semester_form_fields.sql) agar `academic_year` dan `term` menjadi opsional. Kedua kolom tetap tersedia untuk pengembangan berikutnya, tetapi API Milestone 5 hanya meminta nama, tanggal mulai/akhir, dan status aktif.
 
+Untuk database lama yang sudah memiliki tabel `tasks`, jalankan migrasi [008_task_types.sql](migrations/008_task_types.sql) satu kali agar jenis tugas/ujian dan indeks filter tersedia. Database baru memperoleh kolom tersebut langsung dari `schema.sql`.
+
 ```powershell
 Get-Content -Raw database/migrations/005_semester_form_fields.sql | mysql -u root -p
+Get-Content -Raw database/migrations/008_task_types.sql | mysql -u root -p
 ```
 
 ## Membuat database lokal
