@@ -34,4 +34,4 @@ Salin `.env.example` yang relevan menjadi `.env` lokal dan isi nilainya untuk li
 
 ## Status
 
-Milestone 9: autentikasi, manajemen semester, mata kuliah, jadwal kuliah, tugas/ujian, dan catatan kuliah tersedia. Catatan dapat ditautkan ke mata kuliah, dicari, dan disunting sebagai teks biasa.
+Milestone 10: dashboard akademik menyajikan ringkasan semester, jadwal hari ini, tugas/ujian mendatang, statistik penyelesaian, serta aktivitas belajar mingguan dari API.
