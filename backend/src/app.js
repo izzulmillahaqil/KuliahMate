@@ -15,12 +15,15 @@ import { createScheduleService } from './modules/schedules/schedule.service.js';
 import { createScheduleRouter } from './modules/schedules/schedule.routes.js';
 import { createTaskService } from './modules/tasks/task.service.js';
 import { createTaskRouter } from './modules/tasks/task.routes.js';
+import { createNoteService } from './modules/notes/note.service.js';
+import { createNoteRouter } from './modules/notes/note.routes.js';
 
 const defaultAuthService = createAuthService();
 const defaultSemesterService = createSemesterService();
 const defaultCourseService = createCourseService();
 const defaultScheduleService = createScheduleService();
 const defaultTaskService = createTaskService();
+const defaultNoteService = createNoteService();
 
 export function createApp({
   authService = defaultAuthService,
@@ -28,6 +31,7 @@ export function createApp({
   courseService = defaultCourseService,
   scheduleService = defaultScheduleService,
   taskService = defaultTaskService,
+  noteService = defaultNoteService,
 } = {}) {
   const app = express();
 
@@ -52,6 +56,7 @@ export function createApp({
   app.use(`${env.apiPrefix}/courses`, createCourseRouter(courseService, authService));
   app.use(`${env.apiPrefix}/schedules`, createScheduleRouter(scheduleService, authService));
   app.use(`${env.apiPrefix}/tasks`, createTaskRouter(taskService, authService));
+  app.use(`${env.apiPrefix}/notes`, createNoteRouter(noteService, authService));
   app.use(notFoundHandler);
   app.use(errorHandler);
 

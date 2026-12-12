@@ -37,6 +37,8 @@ export default function HomeScreen() {
         <View className="h-3" />
         <AppButton label="Tugas & ujian" variant="secondary" onPress={() => router.push('/tasks')} />
         <View className="h-3" />
+        <AppButton label="Catatan kuliah" variant="secondary" onPress={() => router.push('/notes')} />
+        <View className="h-3" />
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled: submitting }}

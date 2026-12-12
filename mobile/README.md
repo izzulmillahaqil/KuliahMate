@@ -14,6 +14,8 @@ Pilih **Jadwal kuliah** untuk melihat agenda harian dan susunan jadwal mingguan.
 
 Pilih **Tugas & ujian** untuk menambah dan mengelola tugas, ujian, proyek, kuis, atau item lainnya. Daftar dapat difilter berdasarkan status, jenis, prioritas, dan mata kuliah, serta diurutkan menurut tenggat. Tenggat mendesak dan terlambat diberi penanda.
 
+Pilih **Catatan kuliah** untuk mencari catatan berdasarkan judul atau isi, memfilter berdasarkan mata kuliah, membaca isi dengan nyaman, serta membuat, mengubah, dan menghapus catatan teks biasa.
+
 ## Menjalankan aplikasi
 
 ```powershell
