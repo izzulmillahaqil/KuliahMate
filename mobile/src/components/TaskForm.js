@@ -25,7 +25,7 @@ function Field({ label, value, onChangeText, placeholder, multiline = false }) {
 }
 
 function ChoiceRow({ label, options, selected, onSelect }) {
-  return <View className="mb-5"><Text className="mb-2 text-sm font-semibold text-ink-900">{label}</Text><View className="flex-row flex-wrap gap-2">{options.map((option) => <Pressable key={option.value} accessibilityRole="radio" accessibilityState={{ checked: selected === option.value }} onPress={() => onSelect(option.value)} className={`rounded-full px-3 py-2 ${selected === option.value ? 'bg-brand-600' : 'bg-slate-100'}`}><Text className={`text-sm font-semibold ${selected === option.value ? 'text-white' : 'text-ink-900'}`}>{option.label}</Text></Pressable>)}</View></View>;
+  return <View className="mb-5"><Text className="mb-2 text-sm font-semibold text-ink-900">{label}</Text><View className="flex-row flex-wrap gap-2">{options.map((option) => <Pressable key={option.value} accessibilityRole="radio" accessibilityState={{ checked: selected === option.value }} onPress={() => onSelect(option.value)} className={`min-h-11 items-center justify-center rounded-full px-3 py-3 ${selected === option.value ? 'bg-brand-600' : 'bg-slate-100'}`}><Text className={`text-sm font-semibold ${selected === option.value ? 'text-white' : 'text-ink-900'}`}>{option.label}</Text></Pressable>)}</View></View>;
 }
 
 function parseLocalDeadline(value) {
@@ -56,7 +56,7 @@ export function TaskForm({ title, initialValues, courses, error, submitting, onS
   }
   const courseOptions = [{ value: '', label: 'Tanpa mata kuliah' }, ...courses.map((c) => ({ value: String(c.courseId), label: c.name }))];
   return <KeyboardAvoidingView className="flex-1 bg-surface" behavior={Platform.OS === 'ios' ? 'padding' : undefined}><ScrollView contentContainerClassName="mx-auto w-full max-w-2xl px-5 py-8">
-    <Pressable accessibilityRole="link" className="mb-5 self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
+    <Pressable accessibilityRole="link" className="mb-5 min-h-11 justify-center self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
     <View className="rounded-card bg-white p-6 shadow-sm"><Text className="mb-6 text-2xl font-bold text-ink-900">{title}</Text>
       <Field label="Judul" value={taskTitle} onChangeText={setTaskTitle} placeholder="Contoh: Makalah Etika Profesi" />
       <Field label="Deskripsi (opsional)" value={description} onChangeText={setDescription} placeholder="Catatan atau instruksi tugas" multiline />

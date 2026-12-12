@@ -34,4 +34,4 @@ Salin `.env.example` yang relevan menjadi `.env` lokal dan isi nilainya untuk li
 
 ## Status
 
-Milestone 10: dashboard akademik menyajikan ringkasan semester, jadwal hari ini, tugas/ujian mendatang, statistik penyelesaian, serta aktivitas belajar mingguan dari API.
+Milestone 11: UI Android dan Web menggunakan navigasi responsif, sistem warna konsisten, dan layar Statistik, Profil, serta Pengaturan.

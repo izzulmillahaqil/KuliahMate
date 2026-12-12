@@ -24,14 +24,14 @@ function formatDeadline(value) {
   return new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 function FilterChips({ title, items, value, onSelect }) {
-  return <View className="mb-3"><Text className="mb-2 text-xs font-semibold uppercase text-ink-600">{title}</Text><ScrollView horizontal showsHorizontalScrollIndicator={false}><View className="flex-row gap-2">{items.map((item) => <Pressable key={item.value || 'semua'} accessibilityRole="radio" accessibilityState={{ checked: value === item.value }} onPress={() => onSelect(item.value)} className={`rounded-full px-3 py-2 ${value === item.value ? 'bg-brand-600' : 'bg-slate-100'}`}><Text className={`text-xs font-semibold ${value === item.value ? 'text-white' : 'text-ink-900'}`}>{item.label}</Text></Pressable>)}</View></ScrollView></View>;
+  return <View className="mb-3"><Text className="mb-2 text-xs font-semibold uppercase text-ink-600">{title}</Text><ScrollView horizontal showsHorizontalScrollIndicator={false}><View className="flex-row gap-2">{items.map((item) => <Pressable key={item.value || 'semua'} accessibilityRole="radio" accessibilityState={{ checked: value === item.value }} onPress={() => onSelect(item.value)} className={`min-h-11 items-center justify-center rounded-full px-3 py-3 ${value === item.value ? 'bg-brand-600' : 'bg-slate-100'}`}><Text className={`text-xs font-semibold ${value === item.value ? 'text-white' : 'text-ink-900'}`}>{item.label}</Text></Pressable>)}</View></ScrollView></View>;
 }
 
 function TaskCard({ task, onPress }) {
   const urgency = deadlineState(task);
   const urgencyLabel = urgency === 'terlambat' ? 'Terlambat' : urgency === 'mendesak' ? 'Mendesak · ≤ 48 jam' : '';
   return <Pressable accessibilityRole="link" onPress={onPress} className="mb-3 overflow-hidden rounded-card bg-white shadow-sm">
-    <View className="flex-row"><View style={{ width: 7, backgroundColor: task.courseColor || '#3478F6' }} /><View className="flex-1 p-4">
+    <View className="flex-row"><View style={{ width: 7, backgroundColor: task.courseColor || '#2563EB' }} /><View className="flex-1 p-4">
       <View className="mb-2 flex-row items-start justify-between"><Text className="mr-2 flex-1 text-base font-bold text-ink-900">{task.title}</Text>{urgencyLabel ? <Text className={`rounded-full px-2 py-1 text-[10px] font-bold ${urgency === 'terlambat' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-900'}`}>{urgencyLabel}</Text> : null}</View>
       <Text className="mb-2 text-xs text-ink-600">{TYPE_LABEL[task.taskType]} · Prioritas {PRIORITY_LABEL[task.priority]} · {STATUS_LABEL[task.status]}</Text>
       <Text className={`text-sm ${urgency === 'terlambat' ? 'font-semibold text-red-700' : urgency === 'mendesak' ? 'font-semibold text-amber-800' : 'text-ink-600'}`}>Tenggat: {formatDeadline(task.dueAt)}</Text>
@@ -53,7 +53,7 @@ export default function TaskListScreen() {
   async function remove(task) { try { await api.delete(`/tasks/${task.taskId}`); await load(); } catch (e) { setError(getApiError(e)); } }
   function confirmDelete(task) { const message = `Hapus ${task.title}?`; if (Platform.OS === 'web') { if (globalThis.confirm(message)) remove(task); return; } Alert.alert('Hapus tugas?', message, [{ text: 'Batal', style: 'cancel' }, { text: 'Hapus', style: 'destructive', onPress: () => remove(task) }]); }
   return <ScrollView className="flex-1 bg-surface" contentContainerClassName="mx-auto w-full max-w-4xl px-4 py-6">
-    <Pressable accessibilityRole="link" className="mb-4 self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
+    <Pressable accessibilityRole="link" className="mb-4 min-h-11 justify-center self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
     <View className="mb-5 flex-row items-center justify-between"><View className="mr-3 flex-1"><Text className="text-3xl font-bold text-ink-900">Tugas & ujian</Text><Text className="mt-1 text-sm text-ink-600">Pantau tenggat dan progres akademikmu.</Text></View><AppButton label="Tambah" onPress={() => router.push('/tasks/new')} /></View>
     {error ? <Text accessibilityRole="alert" className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</Text> : null}
     <View className="mb-5 rounded-card bg-white p-4 shadow-sm">

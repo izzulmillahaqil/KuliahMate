@@ -37,10 +37,10 @@ export default function CourseDetailsScreen() {
   }
   if (editing && course) return <CourseForm title="Ubah mata kuliah" initialValues={course} semesters={semesters} error={error} submitting={submitting} onSave={save} />;
   return <ScrollView className="flex-1 bg-surface" contentContainerClassName="mx-auto w-full max-w-2xl px-5 py-8">
-    <Pressable accessibilityRole="link" className="mb-5 self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
+    <Pressable accessibilityRole="link" className="mb-5 min-h-11 justify-center self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
     {error ? <Text accessibilityRole="alert" className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</Text> : null}
     {!course ? <Text className="py-8 text-center text-ink-600">Memuat mata kuliah...</Text> : <View className="overflow-hidden rounded-card bg-white shadow-sm">
-      <View style={{ height: 12, backgroundColor: course.color || '#3478F6' }} />
+      <View style={{ height: 12, backgroundColor: course.color || '#2563EB' }} />
       <View className="p-6"><Text className="text-2xl font-bold text-ink-900">{course.name}</Text>
         <Text className="mb-5 mt-2 text-sm text-ink-600">{course.courseCode || 'Tanpa kode'} · {course.credits} SKS</Text>
         <Text className="mb-2 text-xs font-semibold uppercase text-ink-600">Dosen pengampu</Text><Text className="mb-5 text-base text-ink-900">{course.lecturerName || 'Belum diisi'}</Text>

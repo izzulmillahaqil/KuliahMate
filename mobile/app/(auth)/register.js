@@ -94,7 +94,7 @@ export default function RegisterScreen() {
           <View className="mt-6 flex-row justify-center">
             <Text className="text-sm text-ink-600">Sudah punya akun? </Text>
             <Link href="/login" asChild>
-              <Pressable accessibilityRole="link"><Text className="text-sm font-semibold text-brand-600">Masuk</Text></Pressable>
+              <Pressable accessibilityRole="link" className="min-h-11 justify-center"><Text className="text-sm font-semibold text-brand-600">Masuk</Text></Pressable>
             </Link>
           </View>
         </View>

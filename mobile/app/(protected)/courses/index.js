@@ -31,7 +31,7 @@ export default function CourseListScreen() {
 
   return (
     <ScrollView className="flex-1 bg-surface" contentContainerClassName="mx-auto w-full max-w-2xl px-5 py-8">
-      <Pressable accessibilityRole="link" className="mb-5 self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
+      <Pressable accessibilityRole="link" className="mb-5 min-h-11 justify-center self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
       <View className="mb-6 flex-row items-center justify-between">
         <View className="mr-3 flex-1"><Text className="text-3xl font-bold text-ink-900">Mata kuliah</Text><Text className="mt-1 text-sm text-ink-600">Kelola mata kuliah di setiap semester.</Text></View>
         <AppButton label="Tambah" onPress={() => router.push('/courses/new')} />
@@ -42,7 +42,7 @@ export default function CourseListScreen() {
       {!loading ? courses.map((course) => (
         <View key={course.courseId} className="mb-4 overflow-hidden rounded-card bg-white shadow-sm">
           <Pressable accessibilityRole="link" className="flex-row" onPress={() => router.push(`/courses/${course.courseId}`)}>
-            <View style={{ width: 8, backgroundColor: course.color || '#3478F6' }} />
+            <View style={{ width: 8, backgroundColor: course.color || '#2563EB' }} />
             <View className="flex-1 p-5">
               <View className="mb-2 flex-row items-start justify-between"><Text className="mr-2 flex-1 text-lg font-bold text-ink-900">{course.name}</Text><Text className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-brand-700">{course.credits} SKS</Text></View>
               <Text className="text-sm text-ink-600">{course.courseCode || 'Tanpa kode'}{course.lecturerName ? ` · ${course.lecturerName}` : ''}</Text>

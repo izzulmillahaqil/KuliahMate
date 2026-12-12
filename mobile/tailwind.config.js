@@ -5,9 +5,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        brand: { 50: '#eef6ff', 100: '#d9eaff', 500: '#3478f6', 600: '#2463d5', 700: '#1f4fa8' },
-        ink: { 900: '#172033', 600: '#596579', 400: '#98a2b3' },
-        surface: '#f6f8fc',
+        brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af' },
+        navy: '#172554',
+        ink: { 900: '#172554', 600: '#475569', 400: '#94a3b8' },
+        surface: '#f7f9fc',
       },
       borderRadius: { card: '20px' },
       fontFamily: { sans: ['System'] },

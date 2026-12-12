@@ -18,12 +18,12 @@ export default function NoteDetailsScreen() {
   function confirmDelete() { const message = `Hapus catatan “${note.title}”?`; if (Platform.OS === 'web') { if (globalThis.confirm(message)) remove(); return; } Alert.alert('Hapus catatan?', message, [{ text: 'Batal', style: 'cancel' }, { text: 'Hapus', style: 'destructive', onPress: remove }]); }
   if (editing && note) return <NoteForm title="Ubah catatan" initialValues={note} courses={courses} error={error} submitting={submitting} onSave={save} />;
   return <ScrollView className="flex-1 bg-surface" contentContainerClassName="mx-auto w-full max-w-3xl px-5 py-8">
-    <Pressable accessibilityRole="link" className="mb-5 self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
+    <Pressable accessibilityRole="link" className="mb-5 min-h-11 justify-center self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
     {error ? <Text accessibilityRole="alert" className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</Text> : null}
     {!note ? <Text className="py-8 text-center text-ink-600">Memuat catatan...</Text> : <View className="overflow-hidden rounded-card bg-white shadow-sm">
-      <View style={{ height: 9, backgroundColor: note.courseColor || '#3478F6' }} />
+      <View style={{ height: 9, backgroundColor: note.courseColor || '#2563EB' }} />
       <View className="p-6 md:p-8"><Text className="mb-2 text-2xl font-bold leading-8 text-ink-900">{note.title}</Text>
-        {note.courseName ? <Text className="mb-4 self-start rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand-700">{note.courseName}</Text> : <Text className="mb-4 text-sm text-ink-600">Tanpa mata kuliah</Text>}
+        {note.courseName ? <Text className="mb-4 min-h-11 justify-center self-start rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand-700">{note.courseName}</Text> : <Text className="mb-4 text-sm text-ink-600">Tanpa mata kuliah</Text>}
         <Text className="mb-1 text-xs text-ink-500">Dibuat {dateLabel(note.createdAt)}</Text><Text className="mb-6 text-xs text-ink-500">Terakhir diperbarui {dateLabel(note.updatedAt)}</Text>
         <Text selectable className="mb-7 text-base leading-7 text-ink-900">{note.content}</Text>
         <View className="flex-row gap-2"><AppButton label="Ubah catatan" onPress={() => setEditing(true)} /><AppButton label="Hapus" variant="danger" onPress={confirmDelete} /></View>

@@ -16,7 +16,7 @@ Pilih **Tugas & ujian** untuk menambah dan mengelola tugas, ujian, proyek, kuis,
 
 Pilih **Catatan kuliah** untuk mencari catatan berdasarkan judul atau isi, memfilter berdasarkan mata kuliah, membaca isi dengan nyaman, serta membuat, mengubah, dan menghapus catatan teks biasa.
 
-Halaman utama adalah dashboard akademik: salam personal, semester aktif, jadwal hari ini, tugas dan ujian mendatang, ringkasan progres tugas, dan grafik sesi belajar selama tujuh hari. Data dimuat dari API dan menampilkan status memuat, kesalahan, serta keadaan kosong.
+Halaman utama adalah dashboard akademik: salam personal, semester aktif, jadwal hari ini, tugas dan ujian mendatang, ringkasan progres tugas, dan grafik sesi belajar selama tujuh hari. Data dimuat dari API dan menampilkan status memuat, kesalahan, serta keadaan kosong. Navigasi Android menggunakan bilah bawah; Web desktop menggunakan sidebar dan bilah atas. Halaman Statistik, Profil, dan Pengaturan tersedia dari navigasi.
 
 ## Menjalankan aplikasi
 

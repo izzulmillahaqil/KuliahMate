@@ -17,7 +17,7 @@ export function AppButton({ label, onPress, variant = 'primary', disabled = fals
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled }}
-      className={`min-h-11 items-center justify-center rounded-xl px-4 ${disabled ? 'bg-slate-300' : variants[variant]}`}
+      className={`min-h-12 items-center justify-center rounded-xl px-4 ${disabled ? 'bg-slate-300' : variants[variant]}`}
       disabled={disabled}
       onPress={onPress}
     >

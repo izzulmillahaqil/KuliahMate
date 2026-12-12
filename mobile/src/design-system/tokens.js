@@ -1,9 +1,10 @@
 export const colors = Object.freeze({
-  brand: '#3478f6',
-  brandPressed: '#2463d5',
-  ink: '#172033',
-  muted: '#596579',
-  surface: '#f6f8fc',
+  brand: '#2563EB',
+  brandPressed: '#1D4ED8',
+  navy: '#172554',
+  ink: '#172554',
+  muted: '#475569',
+  surface: '#F7F9FC',
   white: '#ffffff',
 });
 

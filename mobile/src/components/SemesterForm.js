@@ -56,7 +56,7 @@ export function SemesterForm({ title, initialValues, error, submitting, onSave }
   return (
     <KeyboardAvoidingView className="flex-1 bg-surface" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerClassName="mx-auto w-full max-w-2xl px-5 py-8">
-        <Pressable accessibilityRole="link" className="mb-5 self-start" onPress={() => router.back()}>
+        <Pressable accessibilityRole="link" className="mb-5 min-h-11 justify-center self-start" onPress={() => router.back()}>
           <Text className="font-semibold text-brand-600">‹ Kembali</Text>
         </Pressable>
         <View className="rounded-card bg-white p-6 shadow-sm">
@@ -92,7 +92,7 @@ export function SemesterForm({ title, initialValues, error, submitting, onSave }
               accessibilityLabel="Jadikan semester aktif"
               onValueChange={setIsActive}
               trackColor={{ false: '#cbd5e1', true: '#93c5fd' }}
-              thumbColor={isActive ? '#3478f6' : '#f8fafc'}
+              thumbColor={isActive ? '#2563eb' : '#f8fafc'}
               value={isActive}
             />
           </View>

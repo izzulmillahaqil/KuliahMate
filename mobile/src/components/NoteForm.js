@@ -23,7 +23,7 @@ export function NoteForm({ title, initialValues, courses, error, submitting, onS
   }
   const options = [{ id: '', label: 'Tanpa mata kuliah' }, ...courses.map((course) => ({ id: String(course.courseId), label: course.name, color: course.color }))];
   return <KeyboardAvoidingView className="flex-1 bg-surface" behavior={Platform.OS === 'ios' ? 'padding' : undefined}><ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="mx-auto w-full max-w-3xl px-5 py-8">
-    <Pressable accessibilityRole="link" className="mb-5 self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
+    <Pressable accessibilityRole="link" className="mb-5 min-h-11 justify-center self-start" onPress={() => router.back()}><Text className="font-semibold text-brand-600">‹ Kembali</Text></Pressable>
     <View className="rounded-card bg-white p-6 shadow-sm"><Text className="mb-6 text-2xl font-bold text-ink-900">{title}</Text>
       <Field label="Judul catatan" value={noteTitle} onChangeText={setNoteTitle} placeholder="Contoh: Ringkasan Sistem Operasi" />
       <Text className="mb-2 text-sm font-semibold text-ink-900">Mata kuliah (opsional)</Text>

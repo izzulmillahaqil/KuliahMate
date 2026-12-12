@@ -72,7 +72,7 @@ export default function LoginScreen() {
           <View className="mt-6 flex-row justify-center">
             <Text className="text-sm text-ink-600">Belum punya akun? </Text>
             <Link href="/register" asChild>
-              <Pressable accessibilityRole="link"><Text className="text-sm font-semibold text-brand-600">Daftar</Text></Pressable>
+              <Pressable accessibilityRole="link" className="min-h-11 justify-center"><Text className="text-sm font-semibold text-brand-600">Daftar</Text></Pressable>
             </Link>
           </View>
         </View>

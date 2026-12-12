@@ -64,7 +64,7 @@ export default function SemesterListScreen() {
 
   return (
     <ScrollView className="flex-1 bg-surface" contentContainerClassName="mx-auto w-full max-w-2xl px-5 py-8">
-      <Pressable accessibilityRole="link" className="mb-5 self-start" onPress={() => router.back()}>
+      <Pressable accessibilityRole="link" className="mb-5 min-h-11 justify-center self-start" onPress={() => router.back()}>
         <Text className="font-semibold text-brand-600">‹ Kembali</Text>
       </Pressable>
       <View className="mb-6 flex-row items-center justify-between">

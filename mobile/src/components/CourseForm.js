@@ -22,7 +22,7 @@ export function CourseForm({ title, initialValues, semesters, error, submitting,
   const [name, setName] = useState(initialValues?.name ?? '');
   const [lecturerName, setLecturerName] = useState(initialValues?.lecturerName ?? '');
   const [credits, setCredits] = useState(String(initialValues?.credits ?? 3));
-  const [color, setColor] = useState(initialValues?.color ?? '#3478F6');
+  const [color, setColor] = useState(initialValues?.color ?? '#2563EB');
   const [semesterId, setSemesterId] = useState(String(initialValues?.semesterId ?? semesters.find((s) => s.isActive)?.semesterId ?? ''));
   const [fieldErrors, setFieldErrors] = useState({});
 
@@ -45,7 +45,7 @@ export function CourseForm({ title, initialValues, semesters, error, submitting,
   return (
     <KeyboardAvoidingView className="flex-1 bg-surface" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerClassName="mx-auto w-full max-w-2xl px-5 py-8">
-        <Pressable accessibilityRole="link" className="mb-5 self-start" onPress={() => router.back()}>
+        <Pressable accessibilityRole="link" className="mb-5 min-h-11 justify-center self-start" onPress={() => router.back()}>
           <Text className="font-semibold text-brand-600">‹ Kembali</Text>
         </Pressable>
         <View className="rounded-card bg-white p-6 shadow-sm">
@@ -54,7 +54,7 @@ export function CourseForm({ title, initialValues, semesters, error, submitting,
           <Field label="Nama mata kuliah" value={name} onChangeText={setName} placeholder="Contoh: Pemrograman Dasar" error={fieldErrors.name} />
           <Field label="Dosen pengampu (opsional)" value={lecturerName} onChangeText={setLecturerName} placeholder="Nama dosen" />
           <Field label="Jumlah SKS" value={credits} onChangeText={setCredits} placeholder="3" keyboardType="numeric" error={fieldErrors.credits} />
-          <Field label="Warna kartu (#RRGGBB)" value={color} onChangeText={setColor} placeholder="#3478F6" error={fieldErrors.color} autoCapitalize="characters" />
+          <Field label="Warna kartu (#RRGGBB)" value={color} onChangeText={setColor} placeholder="#2563EB" error={fieldErrors.color} autoCapitalize="characters" />
           <View className="mb-5">
             <Text className="mb-2 text-sm font-semibold text-ink-900">Semester</Text>
             {semesters.length ? semesters.map((semester) => (
