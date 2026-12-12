@@ -11,15 +11,19 @@ import { createSemesterService } from './modules/semesters/semester.service.js';
 import { createSemesterRouter } from './modules/semesters/semester.routes.js';
 import { createCourseService } from './modules/courses/course.service.js';
 import { createCourseRouter } from './modules/courses/course.routes.js';
+import { createScheduleService } from './modules/schedules/schedule.service.js';
+import { createScheduleRouter } from './modules/schedules/schedule.routes.js';
 
 const defaultAuthService = createAuthService();
 const defaultSemesterService = createSemesterService();
 const defaultCourseService = createCourseService();
+const defaultScheduleService = createScheduleService();
 
 export function createApp({
   authService = defaultAuthService,
   semesterService = defaultSemesterService,
   courseService = defaultCourseService,
+  scheduleService = defaultScheduleService,
 } = {}) {
   const app = express();
 
@@ -42,6 +46,7 @@ export function createApp({
   }, createAuthRouter(authService));
   app.use(`${env.apiPrefix}/semesters`, createSemesterRouter(semesterService, authService));
   app.use(`${env.apiPrefix}/courses`, createCourseRouter(courseService, authService));
+  app.use(`${env.apiPrefix}/schedules`, createScheduleRouter(scheduleService, authService));
   app.use(notFoundHandler);
   app.use(errorHandler);
 

@@ -33,6 +33,8 @@ export default function HomeScreen() {
         <View className="h-3" />
         <AppButton label="Kelola mata kuliah" variant="secondary" onPress={() => router.push('/courses')} />
         <View className="h-3" />
+        <AppButton label="Jadwal kuliah" variant="secondary" onPress={() => router.push('/schedules')} />
+        <View className="h-3" />
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled: submitting }}

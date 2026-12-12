@@ -34,4 +34,4 @@ Salin `.env.example` yang relevan menjadi `.env` lokal dan isi nilainya untuk li
 
 ## Status
 
-Milestone 6: autentikasi, manajemen semester, dan manajemen mata kuliah tersedia. Mata kuliah hanya dapat ditempatkan pada semester milik pengguna; kode (jika diisi) unik dalam semester tersebut dan SKS bernilai 1–30.
+Milestone 7: autentikasi, manajemen semester, mata kuliah, dan jadwal kuliah tersedia. Jadwal dimiliki oleh pengguna, terhubung ke mata kuliah miliknya, dan tidak boleh bertabrakan pada hari yang sama.

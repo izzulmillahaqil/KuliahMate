@@ -10,6 +10,8 @@ Pilih **Kelola semester** untuk melihat, menambah, mengubah, mengaktifkan, atau 
 
 Pilih **Kelola mata kuliah** untuk melihat kartu mata kuliah, membuka detail, menambah, mengubah, atau menghapus mata kuliah. Penghapusan meminta konfirmasi dan menjelaskan bahwa data akademik yang terkait juga akan terhapus.
 
+Pilih **Jadwal kuliah** untuk melihat agenda harian dan susunan jadwal mingguan. Kartu jadwal menggunakan warna mata kuliah, dan formulirnya menyediakan pilihan hari Indonesia, waktu, mata kuliah, serta ruang kelas.
+
 ## Menjalankan aplikasi
 
 ```powershell
