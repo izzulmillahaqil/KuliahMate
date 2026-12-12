@@ -1,5 +1,20 @@
 # Aplikasi Mobile dan Web
 
-Direktori ini disiapkan untuk frontend bersama berbasis React Native, Expo, Expo Router, JavaScript, dan NativeWind. Targetnya adalah Android dan Web. Kode aplikasi dan dependensi akan ditambahkan pada milestone berikutnya.
+Frontend bersama ini menggunakan React Native, Expo SDK 57, Expo Router, JavaScript, NativeWind, Lucide React Native, dan Axios. Targetnya Android dan Web.
 
-Variabel konfigurasi publik Expo dapat dicatat di `.env` lokal. Nilai dengan awalan `EXPO_PUBLIC_` disertakan dalam bundle aplikasi dan tidak boleh berisi rahasia.
+## Menjalankan aplikasi
+
+```powershell
+npm install
+npm run start
+npm run android
+npm run web
+```
+
+Salin `.env.example` menjadi `.env` lokal untuk mengganti URL API. Untuk emulator Android gunakan `http://10.0.2.2:3000/api/v1`; untuk perangkat Android fisik gunakan alamat IP lokal komputer pengembang. Variabel `EXPO_PUBLIC_*` tertanam di bundle dan tidak boleh berisi rahasia.
+
+## Fondasi antarmuka
+
+- Token warna, jarak, radius, dan tipografi: `src/design-system/tokens.js`
+- Rute awal Expo Router: `app/`
+- Klien Axios: `src/lib/api.js`

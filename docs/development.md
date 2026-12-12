@@ -1,8 +1,22 @@
 # Panduan Pengembangan
 
-## Status fondasi
+## Menjalankan aplikasi
 
-Milestone 1 menyiapkan direktori dan dokumentasi. Belum ada aplikasi yang dapat dijalankan dan belum ada dependensi yang dipasang.
+Frontend dan backend dikelola terpisah. Pasang dependensi pada direktori masing-masing sebelum menjalankan skripnya.
+
+```powershell
+cd backend
+npm install
+npm run dev
+```
+
+```powershell
+cd mobile
+npm install
+npm run web
+```
+
+Untuk Android, jalankan `npm run android` dari `mobile/` dengan emulator atau perangkat Android yang tersedia.
 
 ## Konfigurasi lokal
 
@@ -10,4 +24,4 @@ Milestone 1 menyiapkan direktori dan dokumentasi. Belum ada aplikasi yang dapat 
 2. Salin `mobile/.env.example` ke `mobile/.env` jika menyiapkan URL API frontend.
 3. Ganti nilai contoh sesuai lingkungan lokal. Jangan commit file `.env`.
 
-Instruksi instalasi dan menjalankan komponen akan ditambahkan saat dependensi dan kode diperkenalkan dalam milestone berikutnya.
+Backend menyediakan health check di `GET /api/v1/health`. Endpoint dan modul bisnis akan ditambahkan pada milestone yang sesuai.
