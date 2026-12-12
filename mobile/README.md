@@ -2,6 +2,10 @@
 
 Frontend bersama ini menggunakan React Native, Expo SDK 57, Expo Router, JavaScript, NativeWind, Lucide React Native, dan Axios. Targetnya Android dan Web.
 
+Token Android disimpan melalui Expo SecureStore. Web menggunakan cookie sesi `HttpOnly` sehingga JavaScript tidak membaca JWT; pastikan API dan frontend memakai origin yang dikonfigurasi backend.
+
+Status sesi dipulihkan saat aplikasi dibuka. Rute `/home` dilindungi; pengguna tanpa sesi diarahkan ke `/login`. Dari halaman utama pengguna dapat keluar dan mencabut sesi server.
+
 ## Menjalankan aplikasi
 
 ```powershell

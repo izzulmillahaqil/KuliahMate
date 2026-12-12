@@ -166,3 +166,18 @@ CREATE TABLE IF NOT EXISTS study_sessions (
   KEY idx_study_sessions_user_started (user_id, started_at),
   KEY idx_study_sessions_course_started (course_id, started_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS auth_sessions (
+  session_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  user_id BIGINT UNSIGNED NOT NULL,
+  expires_at DATETIME(3) NOT NULL,
+  revoked_at DATETIME(3) NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+    ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (session_id),
+  CONSTRAINT fk_auth_sessions_user FOREIGN KEY (user_id)
+    REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE CASCADE,
+  KEY idx_auth_sessions_user_revoked_expiry (user_id, revoked_at, expires_at),
+  KEY idx_auth_sessions_expiry (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

@@ -1,6 +1,6 @@
 # Backend
 
-API KuliahMate menggunakan Node.js, Express, ES Modules, dotenv, CORS, Helmet, dan `mysql2/promise`. Struktur `src/modules/` memisahkan route dan controller per modul; middleware error terpusat berada di `src/middleware/`. Pool koneksi MySQL dikonfigurasi di `src/config/database.js` dan mengambil seluruh parameter koneksi dari environment.
+API KuliahMate menggunakan Node.js, Express, ES Modules, dotenv, CORS, Helmet, `mysql2/promise`, bcrypt, dan JWT. Struktur `src/modules/` memisahkan route dan controller per modul; middleware error terpusat berada di `src/middleware/`. Pool koneksi MySQL dikonfigurasi di `src/config/database.js` dan mengambil seluruh parameter koneksi dari environment.
 
 ## Menjalankan server
 
@@ -11,6 +11,20 @@ npm run dev
 
 Server berjalan pada `PORT` di `.env`. Pemeriksaan kesehatan tersedia di `GET /api/v1/health`. Prefix API dapat diubah melalui `API_PREFIX`; origin web yang diizinkan diatur dengan `CLIENT_ORIGIN`.
 
-Salin `.env.example` menjadi `.env` untuk konfigurasi lokal. Jangan memasukkan `.env` atau kredensial ke Git.
+Salin `.env.example` menjadi `.env` untuk konfigurasi lokal. Isi `JWT_SECRET` dengan nilai acak minimal 32 byte. Contoh PowerShell untuk membuatnya:
+
+```powershell
+$random = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$bytes = New-Object byte[] 48
+$random.GetBytes($bytes)
+$random.Dispose()
+[Convert]::ToBase64String($bytes)
+```
+
+Simpan hasil hanya di `backend/.env` lokal. Jangan memasukkan `.env` atau kredensial ke Git.
 
 Setelah MySQL berjalan dan database dibuat, validasi koneksinya dengan `npm run db:check`. Untuk koneksi TLS yang memverifikasi sertifikat server, atur `DB_SSL=true`.
+
+Endpoint autentikasi tersedia di `/api/v1/auth/register`, `/api/v1/auth/login`, `/api/v1/auth/me`, dan `/api/v1/auth/logout`. Jalankan `npm test` untuk menguji alur register, login, sesi, validasi, logout, dan pembatasan login memakai repository database tiruan.
+
+Jalankan ulang `database/schema.sql` setelah mengambil perubahan Milestone 4 agar tabel `auth_sessions` tersedia. JWT berlaku selama tujuh hari; logout mencabut sesi pada database.

@@ -2,7 +2,9 @@
 
 Database menggunakan MySQL 8 dengan charset `utf8mb4` dan collation `utf8mb4_0900_ai_ci`. Skema berada di `schema.sql` dan dibuat idempoten agar dapat dijalankan ulang pada database pengembangan.
 
-Skema mencakup `users`, `semesters`, `courses`, `class_schedules`, `tasks`, `notes`, dan `study_sessions`. Relasi course menyertakan `user_id` di foreign key komposit, sehingga jadwal, tugas, catatan, atau sesi tidak dapat mengacu pada course milik pengguna lain. Penghapusan pengguna atau course menghapus data turunannya melalui `ON DELETE CASCADE`.
+Skema mencakup `users`, `semesters`, `courses`, `class_schedules`, `tasks`, `notes`, `study_sessions`, dan `auth_sessions`. Relasi course menyertakan `user_id` di foreign key komposit, sehingga jadwal, tugas, catatan, atau sesi tidak dapat mengacu pada course milik pengguna lain. Sesi autentikasi yang dicabut dicatat sampai masa berlakunya berakhir. Penghapusan pengguna atau course menghapus data turunannya melalui `ON DELETE CASCADE`.
+
+Jika database sudah dibuat sebelum Milestone 4, jalankan ulang file schema agar tabel `auth_sessions` dibuat. Pernyataan `CREATE TABLE IF NOT EXISTS` mempertahankan tabel dan data yang sudah ada.
 
 ## Membuat database lokal
 

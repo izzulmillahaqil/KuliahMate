@@ -13,6 +13,8 @@ export const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: env.database.connectionLimit,
   queueLimit: 100,
+  supportBigNumbers: true,
+  bigNumberStrings: true,
   enableKeepAlive: true,
   multipleStatements: false,
   namedPlaceholders: true,

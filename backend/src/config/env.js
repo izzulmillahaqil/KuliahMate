@@ -33,11 +33,23 @@ if (nodeEnv === 'production' && !databasePassword) {
   throw new Error('DB_PASSWORD wajib diisi pada lingkungan production.');
 }
 
+const jwtSecret = process.env.JWT_SECRET ?? '';
+if (Buffer.byteLength(jwtSecret, 'utf8') < 32) {
+  throw new Error('JWT_SECRET wajib berisi minimal 32 byte acak.');
+}
+
 export const env = Object.freeze({
   nodeEnv,
   port,
   apiPrefix: process.env.API_PREFIX ?? '/api/v1',
   clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:8081',
+  auth: Object.freeze({
+    jwtSecret,
+    jwtIssuer: process.env.JWT_ISSUER ?? 'kuliahmate-api',
+    jwtAudience: process.env.JWT_AUDIENCE ?? 'kuliahmate-app',
+    cookieName: process.env.AUTH_COOKIE_NAME ?? 'kuliahmate_session',
+    sessionTtlDays: 7,
+  }),
   database: Object.freeze({
     host: process.env.DB_HOST ?? 'localhost',
     port: databasePort,
