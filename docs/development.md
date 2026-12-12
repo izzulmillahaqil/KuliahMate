@@ -24,4 +24,8 @@ Untuk Android, jalankan `npm run android` dari `mobile/` dengan emulator atau pe
 2. Salin `mobile/.env.example` ke `mobile/.env` jika menyiapkan URL API frontend.
 3. Ganti nilai contoh sesuai lingkungan lokal. Jangan commit file `.env`.
 
-Backend menyediakan health check di `GET /api/v1/health`, autentikasi di `/api/v1/auth`, dan manajemen semester di `/api/v1/semesters`. Modul bisnis berikutnya ditambahkan pada milestone yang sesuai.
+Backend menyediakan health check di `GET /api/v1/health`, autentikasi di `/api/v1/auth`, dan modul semester, mata kuliah, jadwal, tugas, catatan, serta dashboard pada prefix `/api/v1`. Daftar endpoint dan kontrak permintaannya ada di [API.md](API.md).
+
+## Pemeriksaan
+
+Jalankan tes layanan backend dengan `npm test` dari `backend/`. Tes memakai repositori tiruan. Untuk menguji koneksi MySQL lokal, atur environment backend yang valid dan jalankan `npm run db:check`; perintah ini perlu database yang dapat dijangkau.
