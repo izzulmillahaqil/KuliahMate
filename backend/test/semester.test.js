@@ -16,18 +16,35 @@ function createFakeSemesterRepository() {
     ['99', {
       semesterId: '99', userId: '1', name: 'Semester dengan data',
       startDate: '2026-01-01', endDate: '2026-06-30', isActive: false,
+      current_user_id: null,
       courseCount: 2,
     }],
   ]);
   let nextId = 1;
 
-  function publicSemester({ userId, courseCount, ...semester }) {
+  function publicSemester({ userId, courseCount, current_user_id, ...semester }) {
     return semester;
   }
 
   function deactivateOthers(userId, exceptId) {
     for (const semester of semesters.values()) {
-      if (semester.userId === userId && semester.semesterId !== exceptId) semester.isActive = false;
+      if (semester.userId === userId && semester.semesterId !== exceptId) {
+        semester.isActive = false;
+        semester.current_user_id = null;
+      }
+    }
+  }
+
+  function assertIntegrity() {
+    const activeUsers = new Set();
+    for (const semester of semesters.values()) {
+      if (semester.isActive) {
+        assert.equal(semester.current_user_id, semester.userId);
+        assert.equal(activeUsers.has(semester.userId), false);
+        activeUsers.add(semester.userId);
+      } else {
+        assert.equal(semester.current_user_id, null);
+      }
     }
   }
 
@@ -44,7 +61,11 @@ function createFakeSemesterRepository() {
     async create({ userId, name, startDate, endDate, isActive }) {
       const semesterId = String(nextId++);
       if (isActive) deactivateOthers(userId, semesterId);
-      const semester = { semesterId, userId, name, startDate, endDate, isActive, courseCount: 0 };
+      const semester = {
+        semesterId, userId, name, startDate, endDate, isActive,
+        current_user_id: isActive ? userId : null,
+        courseCount: 0,
+      };
       semesters.set(semesterId, semester);
       return { semester: publicSemester(semester) };
     },
@@ -52,7 +73,10 @@ function createFakeSemesterRepository() {
       const existing = semesters.get(semesterId);
       if (existing?.userId !== userId) return { semester: null };
       if (isActive) deactivateOthers(userId, semesterId);
-      Object.assign(existing, { name, startDate, endDate, isActive });
+      Object.assign(existing, {
+        name, startDate, endDate, isActive,
+        current_user_id: isActive ? userId : null,
+      });
       return { semester: publicSemester(existing) };
     },
     async activate(semesterId, userId) {
@@ -60,6 +84,7 @@ function createFakeSemesterRepository() {
       if (existing?.userId !== userId) return { semester: null };
       deactivateOthers(userId, semesterId);
       existing.isActive = true;
+      existing.current_user_id = userId;
       return { semester: publicSemester(existing) };
     },
     async remove(semesterId, userId) {
@@ -69,6 +94,7 @@ function createFakeSemesterRepository() {
       semesters.delete(semesterId);
       return { found: true, removed: true, hasAcademicData: false };
     },
+    assertIntegrity,
   };
 }
 
@@ -82,11 +108,13 @@ async function startServer() {
       throw error;
     },
   };
-  const semesterService = createSemesterService(createFakeSemesterRepository());
+  const semesterRepository = createFakeSemesterRepository();
+  const semesterService = createSemesterService(semesterRepository);
   const server = createApp({ authService, semesterService }).listen(0, '127.0.0.1');
   await once(server, 'listening');
   return {
     baseUrl: `http://127.0.0.1:${server.address().port}/api/v1`,
+    assertSemesterIntegrity: semesterRepository.assertIntegrity,
     close: () => new Promise((resolve, reject) => {
       server.close((error) => error ? reject(error) : resolve());
       server.closeAllConnections();
@@ -125,12 +153,14 @@ test('semester CRUD, activation exclusivity, ownership, and academic-data deleti
   assert.equal(createFirst.status, 201);
   const first = (await createFirst.json()).data.semester;
   assert.equal(first.isActive, true);
+  server.assertSemesterIntegrity();
 
   const createSecond = await fetch(api, request('POST', 'user-1', {
     name: 'Semester Genap 2027', startDate: '2027-01-10', endDate: '2027-06-30', isActive: false,
   }));
   assert.equal(createSecond.status, 201);
   const second = (await createSecond.json()).data.semester;
+  server.assertSemesterIntegrity();
 
   const list = await fetch(api, request('GET', 'user-1'));
   assert.equal(list.status, 200);
@@ -146,14 +176,28 @@ test('semester CRUD, activation exclusivity, ownership, and academic-data deleti
     name: 'Semester Genap 2027 Revisi',
     startDate: '2027-01-15',
     endDate: '2027-07-01',
-    isActive: false,
+    isActive: true,
   }));
   assert.equal(update.status, 200);
-  assert.equal((await update.json()).data.semester.startDate, '2027-01-15');
+  const activatedByUpdate = (await update.json()).data.semester;
+  assert.equal(activatedByUpdate.startDate, '2027-01-15');
+  assert.equal(activatedByUpdate.isActive, true);
+  server.assertSemesterIntegrity();
+
+  const deactivate = await fetch(`${api}/${second.semesterId}`, request('PUT', 'user-1', {
+    name: 'Semester Genap 2027 Revisi',
+    startDate: '2027-01-15',
+    endDate: '2027-07-01',
+    isActive: false,
+  }));
+  assert.equal(deactivate.status, 200);
+  assert.equal((await deactivate.json()).data.semester.isActive, false);
+  server.assertSemesterIntegrity();
 
   const activate = await fetch(`${api}/${second.semesterId}/activate`, request('PATCH', 'user-1'));
   assert.equal(activate.status, 200);
   assert.equal((await activate.json()).data.semester.isActive, true);
+  server.assertSemesterIntegrity();
   const afterActivation = await (await fetch(api, request('GET', 'user-1'))).json();
   assert.equal(afterActivation.data.semesters.filter((semester) => semester.isActive).length, 1);
 

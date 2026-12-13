@@ -67,14 +67,17 @@ export const semesterRepository = {
 
       if (isActive) {
         await connection.execute(
-          'UPDATE semesters SET is_current = 0 WHERE user_id = ? AND is_current = 1',
+          `UPDATE semesters
+              SET is_current = 0, current_user_id = NULL
+            WHERE user_id = ? AND is_current = 1`,
           [userId],
         );
       }
       const [result] = await connection.execute(
-        `INSERT INTO semesters (user_id, name, starts_on, ends_on, is_current)
-         VALUES (?, ?, ?, ?, ?)`,
-        [userId, name, startDate, endDate, isActive ? 1 : 0],
+        `INSERT INTO semesters
+           (user_id, name, starts_on, ends_on, is_current, current_user_id)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [userId, name, startDate, endDate, isActive ? 1 : 0, isActive ? userId : null],
       );
       const semester = await findById(connection, result.insertId, userId);
       await connection.commit();
@@ -104,16 +107,16 @@ export const semesterRepository = {
       if (isActive) {
         await connection.execute(
           `UPDATE semesters
-              SET is_current = 0
+              SET is_current = 0, current_user_id = NULL
             WHERE user_id = ? AND is_current = 1 AND semester_id <> ?`,
           [userId, semesterId],
         );
       }
       await connection.execute(
         `UPDATE semesters
-            SET name = ?, starts_on = ?, ends_on = ?, is_current = ?
+            SET name = ?, starts_on = ?, ends_on = ?, is_current = ?, current_user_id = ?
           WHERE semester_id = ? AND user_id = ?`,
-        [name, startDate, endDate, isActive ? 1 : 0, semesterId, userId],
+        [name, startDate, endDate, isActive ? 1 : 0, isActive ? userId : null, semesterId, userId],
       );
       const semester = await findById(connection, semesterId, userId);
       await connection.commit();
@@ -142,13 +145,15 @@ export const semesterRepository = {
 
       await connection.execute(
         `UPDATE semesters
-            SET is_current = 0
+            SET is_current = 0, current_user_id = NULL
           WHERE user_id = ? AND is_current = 1 AND semester_id <> ?`,
         [userId, semesterId],
       );
       await connection.execute(
-        'UPDATE semesters SET is_current = 1 WHERE semester_id = ? AND user_id = ?',
-        [semesterId, userId],
+        `UPDATE semesters
+            SET is_current = 1, current_user_id = ?
+          WHERE semester_id = ? AND user_id = ?`,
+        [userId, semesterId, userId],
       );
       const semester = await findById(connection, semesterId, userId);
       await connection.commit();
